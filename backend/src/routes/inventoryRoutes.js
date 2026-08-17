@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getInventory, updateStock, addInventoryItem } = require('../controllers/inventoryController');
-const { protectAdmin } = require('../middleware/adminAuth');
+const { protectAdmin } = require('../middleware/auth');
 
 router.get('/', protectAdmin, getInventory);
 router.put('/:id', protectAdmin, updateStock);

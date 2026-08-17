@@ -59,8 +59,8 @@ export const OrderSummary = ({ cartItems, onClearCart }) => {
 
       const { razorpayKeyId, razorpayOrderId, amount, currency, order } = res.data;
 
-      // Check if Razorpay script is loaded on window
-      if (window.Razorpay) {
+      // Check if Razorpay script is loaded on window and order ID is not a mock ID
+      if (window.Razorpay && !razorpayOrderId.startsWith('order_mock_')) {
         const options = {
           key: razorpayKeyId,
           amount: amount,

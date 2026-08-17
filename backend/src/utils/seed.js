@@ -1,4 +1,4 @@
-const Admin = require('../models/Admin');
+const User = require('../models/User');
 const Inventory = require('../models/Inventory');
 const PizzaOption = require('../models/PizzaOption');
 
@@ -8,13 +8,14 @@ const seedInitialData = async () => {
     const adminEmail = process.env.ADMIN_EMAIL || 'admin@pizzaslice.com';
     const adminPassword = process.env.ADMIN_PASSWORD || 'AdminPass123!';
     
-    const existingAdmin = await Admin.findOne({ email: adminEmail });
+    const existingAdmin = await User.findOne({ email: adminEmail });
     if (!existingAdmin) {
-      await Admin.create({
+      await User.create({
         name: 'Master Admin',
         email: adminEmail,
         password: adminPassword,
         role: 'admin',
+        isVerified: true,
       });
       console.log(`[Seed] Created initial Admin account: ${adminEmail}`);
     }

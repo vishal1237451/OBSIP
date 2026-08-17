@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import API from '../../api/axios';
 import { SocketContext } from '../../context/SocketContext';
 import { StatusBadge } from '../../components/StatusBadge';
-import { ShieldAlert, RefreshCw, Radio, Filter, ChevronRight } from 'lucide-react';
+import { RefreshCw, Radio, Filter } from 'lucide-react';
 
 export const OrderManagement = () => {
   const { socket } = useContext(SocketContext);

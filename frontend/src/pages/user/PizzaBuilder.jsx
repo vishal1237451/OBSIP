@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API from '../../api/axios';
 import { Stepper } from '../../components/Stepper';
-import { Check, ArrowRight, ArrowLeft, AlertTriangle, Sparkles, ChefHat } from 'lucide-react';
+import { Check, ArrowRight, ArrowLeft, AlertTriangle, Sparkles } from 'lucide-react';
 
 export const PizzaBuilder = ({ onAddToCart }) => {
   const navigate = useNavigate();

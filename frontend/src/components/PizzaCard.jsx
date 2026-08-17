@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plus, Check } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
 export const PizzaCard = ({ pizza, onSelect }) => {
   return (

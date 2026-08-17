@@ -22,9 +22,9 @@ const updateStock = async (req, res, next) => {
       return res.status(404).json({ message: 'Inventory item not found.' });
     }
 
-    if (stock !== undefined) item.stock = Math.max(0, Number(stock));
-    if (threshold !== undefined) item.threshold = Math.max(0, Number(threshold));
-    if (price !== undefined) item.price = Math.max(0, Number(price));
+    ['stock', 'threshold', 'price'].forEach((key) => {
+      if (req.body[key] !== undefined) item[key] = Math.max(0, Number(req.body[key]));
+    });
 
     await item.save();
 

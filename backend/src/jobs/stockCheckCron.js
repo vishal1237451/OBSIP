@@ -1,4 +1,3 @@
-const cron = require('node-cron');
 const Inventory = require('../models/Inventory');
 const { getTransporter } = require('../config/mailer');
 const { getLowStockAlertTemplate } = require('../utils/emailTemplates');
@@ -32,13 +31,13 @@ const checkLowStockAndNotify = async () => {
 };
 
 const initStockCheckCron = () => {
-  // Run every 10 minutes (* /10 * * * *)
-  cron.schedule('*/10 * * * *', () => {
+  // Run every 10 minutes using native setInterval
+  setInterval(() => {
     console.log('[Cron Job] Triggering scheduled inventory stock threshold check...');
     checkLowStockAndNotify();
-  });
+  }, 10 * 60 * 1000);
 
-  console.log('[Cron Job] Stock threshold monitoring cron service initialized (Interval: Every 10 mins).');
+  console.log('[Cron Job] Stock threshold monitoring service initialized (Interval: Every 10 mins).');
 };
 
 module.exports = { initStockCheckCron, checkLowStockAndNotify };

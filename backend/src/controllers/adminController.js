@@ -1,4 +1,4 @@
-const Admin = require('../models/Admin');
+const User = require('../models/User');
 const Order = require('../models/Order');
 const Inventory = require('../models/Inventory');
 const { generateToken } = require('../utils/jwt');
@@ -12,7 +12,7 @@ const adminLogin = async (req, res, next) => {
       return res.status(400).json({ message: 'Admin email and password are required.' });
     }
 
-    const admin = await Admin.findOne({ email: email.toLowerCase() });
+    const admin = await User.findOne({ email: email.toLowerCase(), role: 'admin' });
 
     if (!admin || !(await admin.matchPassword(password))) {
       return res.status(401).json({ message: 'Invalid admin credentials.' });

@@ -15,18 +15,14 @@ const getPizzas = async (req, res, next) => {
 const getPizzaOptions = async (req, res, next) => {
   try {
     const inventory = await Inventory.find({});
+    const options = { bases: [], sauces: [], cheeses: [], vegetables: [] };
 
-    const bases = inventory.filter((item) => item.category === 'base');
-    const sauces = inventory.filter((item) => item.category === 'sauce');
-    const cheeses = inventory.filter((item) => item.category === 'cheese');
-    const vegetables = inventory.filter((item) => item.category === 'vegetable');
-
-    return res.status(200).json({
-      bases,
-      sauces,
-      cheeses,
-      vegetables,
+    inventory.forEach((item) => {
+      const key = item.category === 'cheese' ? 'cheeses' : `${item.category}s`;
+      if (options[key]) options[key].push(item);
     });
+
+    return res.status(200).json(options);
   } catch (error) {
     next(error);
   }

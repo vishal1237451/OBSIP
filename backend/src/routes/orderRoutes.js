@@ -8,8 +8,7 @@ const {
   getAllOrders,
   updateOrderStatus,
 } = require('../controllers/orderController');
-const { protectUser } = require('../middleware/auth');
-const { protectAdmin } = require('../middleware/adminAuth');
+const { protectUser, protectAdmin } = require('../middleware/auth');
 
 // User Order routes
 router.post('/create-razorpay-order', protectUser, createRazorpayOrder);
